@@ -1,29 +1,122 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Experiment 005 · Independent verification</title><style>
-:root{color-scheme:light;--paper:#f4f7f8;--ink:#102930;--muted:#4b6269;--line:#cedbdc;--accent:#17554f}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
-main{max-width:65rem;margin:auto;padding:clamp(1.125rem,4vw,3.75rem)}h1,h2,p{margin:0}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;letter-spacing:-.045em;max-width:23ch}h2{font-size:1.48rem;line-height:1.2}
-header{padding:1rem 0 1.9rem;border-bottom:2px solid var(--accent)}header p{margin-top:.8rem;color:var(--muted)}section{margin:1.8rem 0 0}section p{max-width:75ch;margin-top:.55rem;color:var(--muted)}
-.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.65rem;margin:1.15rem 0 0}.metrics div{background:#fff;border:1px solid var(--line);border-radius:.55rem;padding:.75rem 1rem}.metrics dt{color:var(--muted);font-size:.92rem}.metrics dd{font-size:1.65rem;line-height:1.2;font-weight:680;margin:.2rem 0 0}
-.table{overflow-x:auto;margin-top:.7rem}table{width:100%;border-collapse:collapse;background:#fff;font-variant-numeric:tabular-nums}th,td{padding:.57rem .75rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead{background:#e5efee}.note{background:#e5efee;padding:.65rem .8rem;border-left:3px solid var(--accent)}
-a{color:var(--accent);text-underline-offset:.16em}a:focus-visible,.table:focus-visible{outline:2px solid var(--accent);outline-offset:3px}footer{border-top:1px solid var(--line);padding-top:.85rem;margin-top:1.8rem}footer a+a{margin-left:.8rem}code{overflow-wrap:anywhere}
-@media(max-width:480px){.metrics{grid-template-columns:minmax(0,1fr)}th,td{padding:.45rem .52rem}thead th{white-space:normal}}
-@media print{body{background:white}main{max-width:none;padding:0}section{break-inside:avoid}a{color:inherit}th,td{padding:.35rem .45rem}}
-</style></head><body><main>
-<header><h1>Experiment 005 · Independent verification</h1><p>91 of 181 fixed findings have a Codex verdict. 91 are included in the client comparison. Model requested by the CLI was <code>gpt-6.2-sol</code> with <code>high</code> reasoning.</p></header>
-<dl class="metrics"><div><dt>Partial sample</dt><dd>91 / 181</dd></div><div><dt>Confirmed by Sol</dt><dd>79</dd></div><div><dt>Recorded input and output tokens</dt><dd>12,636,261</dd></div></dl>
-<section aria-labelledby="coverage"><h2 id="coverage">Coverage and verdicts</h2><p class="note">The run stopped at 92% of the five-hour subscription allowance, before starting the next PR. The remaining 90 findings sit outside this comparison. The continuation followed the pinned manifest order.</p><div class="table" role="region" aria-label="Sol verdict counts" tabindex="0"><table><thead><tr><th scope="col">Verdict</th><th scope="col">Raw findings</th></tr></thead><tbody><tr><th scope="row">Confirmed</th><td>79</td></tr>
-<tr><th scope="row">Refuted</th><td>11</td></tr>
-<tr><th scope="row">Unverifiable</th><td>1</td></tr></tbody></table></div></section>
-<section aria-labelledby="agreement"><h2 id="agreement">Agreement with Claude</h2><p>The comparison uses the same covered findings for each verifier and groups each verdict as confirmed or other. Cohen’s kappa adjusts for agreement expected from the two verdict distributions.</p><div class="table" role="region" aria-label="Agreement results" tabindex="0"><table><thead><tr><th scope="col">Reference verifier</th><th scope="col">Compared findings</th><th scope="col">Agreement</th><th scope="col">Cohen’s κ</th></tr></thead><tbody><tr><th scope="row">Claude Fable</th><td>91</td><td>94.5%</td><td>0.73</td></tr>
-<tr><th scope="row">Claude Opus</th><td>91</td><td>93.4%</td><td>0.66</td></tr></tbody></table></div></section>
-<section aria-labelledby="shares"><h2 id="shares">Confirmed share by review tool</h2><p>Each row uses the covered findings drawn for that review tool. A finding can appear in multiple rows. These shares describe the covered sample.</p><div class="table" role="region" aria-label="Confirmed shares" tabindex="0"><table><thead><tr><th scope="col">Review tool</th><th scope="col">Findings</th><th scope="col">Sol</th><th scope="col">Fable</th><th scope="col">Opus</th></tr></thead><tbody><tr><th scope="row">converge-review</th><td>17</td><td>82.4%</td><td>94.1%</td><td>94.1%</td></tr>
-<tr><th scope="row">coderabbit</th><td>14</td><td>78.6%</td><td>71.4%</td><td>71.4%</td></tr>
-<tr><th scope="row">claude-code</th><td>17</td><td>88.2%</td><td>94.1%</td><td>94.1%</td></tr>
-<tr><th scope="row">cubic-v2</th><td>19</td><td>94.7%</td><td>94.7%</td><td>94.7%</td></tr>
-<tr><th scope="row">qodo-extended-v2</th><td>18</td><td>83.3%</td><td>88.9%</td><td>94.4%</td></tr>
-<tr><th scope="row">augment</th><td>19</td><td>100.0%</td><td>100.0%</td><td>100.0%</td></tr></tbody></table></div></section>
-<section aria-labelledby="method"><h2 id="method">Execution and reproducibility</h2><p>The run used Codex CLI <code>0.169.0</code> in isolated Ubuntu/WSL2 with the original verifier, prompt and sample. Raw results were committed as <code>5cb4e7d5ce6ce15f44e846e38221f1a8c2cf4a35</code> before the Claude comparison.</p><p>Token totals cover recorded usage from completed verdicts. The interrupted first pilot attempt had unmeasured usage.</p></section>
-<footer><a href="RUN.md">Run record</a><a href="external.txt">CLI comparison</a><a href="comparison.json">Comparison JSON</a></footer>
-</main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 005 · Sol High PR review</title>
+<style>
+:root{color-scheme:light;--ivory:#faf9f5;--ink:#141413;--muted:#55534d;--border:#d1cfc5;--oat:#f0eee6;--olive:#40542e;--clay:#9c452b;--serif:Georgia,serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:clamp(18px,4vw,44px)}
+header,.card,details{background:white;border:1px solid var(--border);border-radius:12px;padding:clamp(16px,3vw,25px)}
+header{border-top:4px solid #d97757}
+h1,h2,p,dl{margin:0}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.15}
+h1{font-size:clamp(2rem,5vw,2.85rem)}
+h2{font-size:1.48rem;margin-bottom:.65rem}
+header p,section p,.caption{margin-top:.5rem}
+.meta{font: .83rem/1.5 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+header .meta:first-child{margin:0 0 .45rem}
+section{margin-top:1.6rem}
+nav{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
+nav a{display:inline-block;border:1px solid var(--border);border-radius:20px;padding:.26rem .7rem;background:var(--oat);text-decoration:none}
+a{color:var(--olive);text-underline-offset:.18em}
+a:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+:target{scroll-margin-top:1rem}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-top:1rem}
+.metrics div{border:1px solid var(--border);border-radius:8px;padding:.58rem .75rem;background:var(--ivory)}
+dt,.caption{color:var(--muted);font-size:.9rem}
+dd{margin:.1rem 0 0;font-weight:650;font-variant-numeric:tabular-nums}
+.metrics dd{font-size:1.35rem}
+.badge{color:var(--clay);font-weight:650}
+.scroll{overflow-x:auto;margin-top:.55rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:.46rem .6rem;border-bottom:1px solid var(--border)}
+th:first-child,td:first-child{text-align:left}
+thead{background:var(--oat)}
+details{margin-top:.6rem;padding-block:.65rem}
+summary{font-weight:650;cursor:pointer}
+code{font: .88em var(--mono);overflow-wrap:anywhere}
+.evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:0;padding:0;list-style:none}
+.evidence li{border:1px solid var(--border);border-radius:8px;padding:.55rem .65rem;min-width:0}
+.evidence span{display:block;color:var(--muted);font-size:.86rem}
+@media(max-width:550px){.metrics,.evidence{grid-template-columns:minmax(0,1fr)}th,td{padding:.4rem .43rem}}
+@media print{body{background:white}main{max-width:none;padding:0}header,.card,table{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="meta">jakob1379/converge-review · Validation PR</p>
+    <h1>Experiment 005 · Sol High validation</h1>
+    <p><span class="badge">Partial sample</span> · 91 of 181 findings across 28 pull requests. The remaining 90 were outside the available run budget.</p>
+    <p class="meta">GPT-6.2 Sol High · Codex CLI 0.169.0 · Flamehaven</p>
+    <dl class="metrics">
+      <div><dt>Confirmed</dt><dd>79 / 91</dd></div>
+      <div><dt>Fable agreement</dt><dd>94.5%</dd></div>
+      <div><dt>Opus agreement</dt><dd>93.4%</dd></div>
+    </dl>
+    <nav aria-label="Jump to section">
+      <a href="#scope">Coverage</a><a href="#agreement">Agreement</a><a href="#tools">Per tool</a><a href="#evidence">Evidence</a>
+    </nav>
+  </header>
+
+  <section id="scope" class="card">
+    <h2>What this PR adds</h2>
+    <p>The original four pilot verdicts and 87 continuation verdicts. Of the 91 findings, 79 were confirmed, 11 refuted and one unverifiable.</p>
+    <p>The continuation followed the pinned manifest order. Use these results to assess the covered findings. The partial run does not establish coverage or agreement for the remaining 90.</p>
+  </section>
+
+  <section id="agreement" class="card">
+    <h2>Agreement on the covered findings</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Agreement table">
+      <table>
+        <thead><tr><th scope="col">Reference</th><th scope="col">Agreed</th><th scope="col">Agreement</th><th scope="col">Cohen’s κ</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Claude Fable</th><td>86 / 91</td><td>94.5%</td><td>0.73</td></tr>
+          <tr><th scope="row">Claude Opus</th><td>85 / 91</td><td>93.4%</td><td>0.66</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">Agreement uses confirmed versus other verdicts. κ adjusts for chance agreement under the observed label frequencies.</p>
+  </section>
+
+  <section id="tools">
+    <h2>Per-tool confirmed share</h2>
+    <details>
+      <summary>Show the six tool rows and their denominators</summary>
+      <p class="caption">Tools can share findings, so their denominators overlap. All percentages apply to the covered subset.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Per-tool confirmed share table">
+        <table>
+          <thead><tr><th scope="col">Tool</th><th scope="col">n</th><th scope="col">Sol</th><th scope="col">Fable</th><th scope="col">Opus</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">converge-review</th><td>17</td><td>82.4%</td><td>94.1%</td><td>94.1%</td></tr>
+            <tr><th scope="row">coderabbit</th><td>14</td><td>78.6%</td><td>71.4%</td><td>71.4%</td></tr>
+            <tr><th scope="row">claude-code</th><td>17</td><td>88.2%</td><td>94.1%</td><td>94.1%</td></tr>
+            <tr><th scope="row">cubic-v2</th><td>19</td><td>94.7%</td><td>94.7%</td><td>94.7%</td></tr>
+            <tr><th scope="row">qodo-extended-v2</th><td>18</td><td>83.3%</td><td>88.9%</td><td>94.4%</td></tr>
+            <tr><th scope="row">augment</th><td>19</td><td>100%</td><td>100%</td><td>100%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section id="evidence" class="card">
+    <h2>Evidence and reproduction</h2>
+    <ul class="evidence">
+      <li><a href="RUN.md">RUN.md</a><span>Run pins, batch history and protocol deviations</span></li>
+      <li><a href="comparison.json">comparison.json</a><span>Machine-readable agreement and confirmed shares</span></li>
+      <li><a href="external.txt">external.txt</a><span>Output of the pinned comparison script</span></li>
+      <li><a href="verify.log">verify.log</a><span>Per-PR verifier output</span></li>
+    </ul>
+    <details>
+      <summary>Runtime, stop decision and raw commit</summary>
+      <p>The original verifier ran in isolated Ubuntu/WSL2. The continuation stopped before the next five-finding PR at 92% of the five-hour subscription window. The run recorded 12,636,261 input and output tokens. Usage from the interrupted first pilot attempt was unavailable.</p>
+      <p>The raw verdicts were frozen at <code>5cb4e7d5ce6ce15f44e846e38221f1a8c2cf4a35</code> before comparison.</p>
+    </details>
+  </section>
+</main>
+</body>
+</html>
